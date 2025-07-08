@@ -1,5 +1,6 @@
 const senderId = crypto.randomUUID();
 const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`);
+
 const pc = new RTCPeerConnection({
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
 });
@@ -7,26 +8,23 @@ const pc = new RTCPeerConnection({
 const localVideo = document.getElementById('localVideo') as HTMLVideoElement;
 const remoteVideo = document.getElementById('remoteVideo') as HTMLVideoElement;
 
-let isInitiator = false;
 let localStream: MediaStream;
 let remoteDescriptionSet = false;
+let hasSentOffer = false;
 const pendingCandidates: RTCIceCandidateInit[] = [];
 
 const send = (msg: any) => {
   ws.send(JSON.stringify({ ...msg, senderId }));
 };
 
-// 🎥 Get user media
 navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((stream) => {
   localStream = stream;
   localVideo.srcObject = stream;
   stream.getTracks().forEach(track => pc.addTrack(track, stream));
   console.log("🎥 Local stream ready");
 
-  // slight delay to avoid race
-  setTimeout(() => {
-    send({ type: 'ready' });
-  }, Math.random() * 100);
+  // Notify others we’re ready
+  send({ type: 'join' });
 });
 
 pc.ontrack = (e) => {
@@ -35,7 +33,11 @@ pc.ontrack = (e) => {
 };
 
 pc.onicecandidate = (e) => {
-  if (e.candidate) send({ type: 'candidate', candidate: e.candidate });
+  if (e.candidate) {
+    setTimeout(() => {
+      send({ type: 'candidate', candidate: e.candidate });
+    }, 50);
+  }
 };
 
 ws.onopen = () => {
@@ -46,14 +48,14 @@ ws.onmessage = async (event) => {
   let data = event.data;
   if (data instanceof Blob) data = await data.text();
   const msg = JSON.parse(data);
-  if (msg.senderId === senderId) return;
+  if (!msg || msg.senderId === senderId) return;
 
-  console.log("📩 WebSocket message:", msg.type);
+  console.log("📩 WebSocket message:", msg);
 
-  if (msg.type === 'ready') {
-    if (!isInitiator) {
-      isInitiator = true;
-      console.log("🚀 I am initiator");
+  if (msg.type === 'join') {
+    if (!hasSentOffer) {
+      console.log("🚀 I am the initiator");
+      hasSentOffer = true;
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
       send({ type: 'offer', sdp: offer.sdp });

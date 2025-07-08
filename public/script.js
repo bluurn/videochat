@@ -6,9 +6,9 @@ var pc = new RTCPeerConnection({
 });
 var localVideo = document.getElementById("localVideo");
 var remoteVideo = document.getElementById("remoteVideo");
-var isInitiator = false;
 var localStream;
 var remoteDescriptionSet = false;
+var hasSentOffer = false;
 var pendingCandidates = [];
 var send = (msg) => {
   ws.send(JSON.stringify({ ...msg, senderId }));
@@ -18,17 +18,18 @@ navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((stream) 
   localVideo.srcObject = stream;
   stream.getTracks().forEach((track) => pc.addTrack(track, stream));
   console.log("\uD83C\uDFA5 Local stream ready");
-  setTimeout(() => {
-    send({ type: "ready" });
-  }, Math.random() * 100);
+  send({ type: "join" });
 });
 pc.ontrack = (e) => {
   console.log("✅ ontrack fired");
   remoteVideo.srcObject = e.streams[0];
 };
 pc.onicecandidate = (e) => {
-  if (e.candidate)
-    send({ type: "candidate", candidate: e.candidate });
+  if (e.candidate) {
+    setTimeout(() => {
+      send({ type: "candidate", candidate: e.candidate });
+    }, 50);
+  }
 };
 ws.onopen = () => {
   console.log("✅ WebSocket connected");
@@ -38,13 +39,13 @@ ws.onmessage = async (event) => {
   if (data instanceof Blob)
     data = await data.text();
   const msg = JSON.parse(data);
-  if (msg.senderId === senderId)
+  if (!msg || msg.senderId === senderId)
     return;
-  console.log("\uD83D\uDCE9 WebSocket message:", msg.type);
-  if (msg.type === "ready") {
-    if (!isInitiator) {
-      isInitiator = true;
-      console.log("\uD83D\uDE80 I am initiator");
+  console.log("\uD83D\uDCE9 WebSocket message:", msg);
+  if (msg.type === "join") {
+    if (!hasSentOffer) {
+      console.log("\uD83D\uDE80 I am the initiator");
+      hasSentOffer = true;
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
       send({ type: "offer", sdp: offer.sdp });

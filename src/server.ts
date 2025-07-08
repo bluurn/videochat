@@ -1,4 +1,3 @@
-
 import express from 'express';
 import http from 'http';
 import path from 'path';
@@ -14,21 +13,24 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 wss.on('connection', (ws: WebSocket) => {
   clients.add(ws);
+  console.log("🧩 Client connected");
 
   ws.on('message', (data) => {
+    console.log("📡 Broadcasting:", data.toString());
     for (const client of clients) {
-      if (client !== ws && client.readyState === WebSocket.OPEN) {
-        client.send(data);
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(data); // ✅ send to all, including sender
       }
     }
   });
 
   ws.on('close', () => {
+    console.log("❌ Client disconnected");
     clients.delete(ws);
   });
 });
 
 const PORT = 3000;
 server.listen(PORT, () => {
-  console.log(`🧠 Server running at http://localhost:${PORT}`);
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
