@@ -3,114 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <title>WebRTC Video Chat</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #121212;
-      color: #fff;
-      text-align: center;
-      margin: 0;
-      padding: 20px;
-    }
-
-    h1 {
-      margin-bottom: 1rem;
-      font-size: 1.8rem;
-      color: #90caf9;
-    }
-
-    #deviceSelectors {
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    #deviceSelectors label {
-      font-size: 1rem;
-    }
-
-    #deviceSelectors select {
-      margin-left: 0.5rem;
-      padding: 4px;
-    }
-
-    #btnStart {
-      padding: 6px 12px;
-      font-size: 1rem;
-    }
-
-    #preview video,
-    #videos video {
-      width: 45%;
-      max-width: 500px;
-      border-radius: 12px;
-      background: #000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    #preview {
-      display: flex;
-      justify-content: center;
-    }
-
-    #videos {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
-    #controls {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin-bottom: 16px;
-    }
-
-    button {
-      background-color: #1e88e5;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    button:hover {
-      background-color: #1565c0;
-    }
-
-    #status {
-      font-weight: bold;
-      font-size: 1.2rem;
-      margin-top: 1rem;
-    }
-
-    .status-ok {
-      color: #66bb6a;
-    }
-
-    .status-waiting {
-      color: #fbc02d;
-    }
-
-    .status-error {
-      color: #ef5350;
-    }
-
-    .mirrored {
-      transform: scaleX(-1);
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button id="toggleTheme" style="position: absolute; top: 12px; right: 12px;">
+    🌓 Toggle Theme
+  </button>
+
   <h1>🧊 WebRTC Video Chat</h1>
 
   <!-- Pre-call Setup -->
@@ -143,5 +42,30 @@
   <p id="status" class="status-waiting">🔌 Connecting...</p>
 
   <script src="main.js"></script>
+  <script>
+    const toggleBtn = document.getElementById("toggleTheme");
+    const preferred = localStorage.getItem("theme");
+
+    const applyTheme = (theme) => {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+    };
+
+    const initTheme = () => {
+      if (preferred) {
+        applyTheme(preferred);
+      } else {
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(systemPrefersDark ? "dark" : "light");
+      }
+    };
+
+    toggleBtn.onclick = () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    };
+
+    initTheme();
+  </script>
 </body>
 </html>

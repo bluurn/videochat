@@ -1,0 +1,126 @@
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --primary: #1e88e5;
+  --primary-hover: #1565c0;
+  --card-bg: #f0f0f0;
+  --status-ok: #2e7d32;
+  --status-waiting: #f9a825;
+  --status-error: #c62828;
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #ffffff;
+  --primary: #1e88e5;
+  --primary-hover: #1565c0;
+  --card-bg: #1f1f1f;
+  --status-ok: #66bb6a;
+  --status-waiting: #fbc02d;
+  --status-error: #ef5350;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+#deviceSelectors {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#deviceSelectors label {
+  font-size: 1rem;
+}
+
+#deviceSelectors select {
+  margin-left: 0.5rem;
+  padding: 4px;
+}
+
+#btnStart {
+  padding: 6px 12px;
+  font-size: 1rem;
+}
+
+#preview video,
+#videos video {
+  width: 45%;
+  max-width: 500px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#preview {
+  display: flex;
+  justify-content: center;
+}
+
+#videos {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--text);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+#status {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+.status-ok {
+  color: var(--status-ok);
+}
+
+.status-waiting {
+  color: var(--status-waiting);
+}
+
+.status-error {
+  color: var(--status-error);
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}

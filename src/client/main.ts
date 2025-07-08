@@ -8,6 +8,8 @@ import {
 } from './media';
 import { initWebRTC } from './webrtc';
 import { showCall, showSetup } from './ui';
+import { initTheme } from "./theme";
+initTheme();
 
 btnStart.onclick = async () => {
   btnStart.disabled = true;
