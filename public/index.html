@@ -19,6 +19,29 @@
       color: #90caf9;
     }
 
+    #deviceSelectors {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #deviceSelectors label {
+      font-size: 1rem;
+    }
+
+    #deviceSelectors select {
+      margin-left: 0.5rem;
+      padding: 4px;
+    }
+
+    #btnStart {
+      padding: 6px 12px;
+      font-size: 1rem;
+    }
+
     #videos {
       display: flex;
       flex-direction: row;
@@ -79,6 +102,12 @@
 </head>
 <body>
   <h1>🧊 WebRTC Video Chat</h1>
+
+  <div id="deviceSelectors">
+    <label>🎙️ Microphone: <select id="micSelect"></select></label>
+    <label>📷 Camera: <select id="camSelect"></select></label>
+    <button id="btnStart">Start Call</button>
+  </div>
 
   <div id="videos">
     <video id="localVideo" autoplay playsinline muted></video>
