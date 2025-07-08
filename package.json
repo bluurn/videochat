@@ -1,15 +1,19 @@
-
 {
   "name": "webrtc-bun-demo",
   "version": "1.0.0",
   "scripts": {
     "dev": "bun src/server.ts",
-    "build": "bun bun src/client/main.ts --outdir=public --outfile=script.js",
-    "watch": "bun bun src/client/main.ts --outdir=public --outfile=script.js --watch"
+    "build": "bun bun src/client/main.ts --outdir=public",
+    "watch": "bun bun src/client/main.ts --outdir=public --watch",
+    "dev:live": "bun run watch & bun run dev"
   },
   "devDependencies": {
+    "@types/connect-livereload": "^0.6.3",
+    "@types/express": "^4.17.21",
+    "@types/livereload": "^0.9.5",
     "@types/ws": "^8.5.10",
-    "@types/express": "^4.17.21"
+    "connect-livereload": "^0.6.1",
+    "livereload": "^0.9.3"
   },
   "dependencies": {
     "express": "^4.18.4",

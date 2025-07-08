@@ -2,15 +2,20 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import { WebSocketServer, WebSocket } from 'ws';
+import livereload from 'livereload';
+import connectLivereload from 'connect-livereload';
 
+const liveReloadServer = livereload.createServer();
 const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
 const clients = new Set<WebSocket>();
 
-app.use(express.static(path.join(__dirname, '..', 'public')));
+liveReloadServer.watch(path.join(__dirname, '..', 'public'));
 
+app.use(connectLivereload());
+app.use(express.static(path.join(__dirname, '..', 'public')));
 wss.on('connection', (ws: WebSocket) => {
   clients.add(ws);
   console.log("🧩 Client connected");
