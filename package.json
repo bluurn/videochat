@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "bun src/server.ts",
-    "build": "bun bun src/client/script.ts --outdir=public --outfile=script.js"
+    "build": "bun bun src/client/main.ts --outdir=public --outfile=script.js",
+    "watch": "bun bun src/client/main.ts --outdir=public --outfile=script.js --watch"
   },
   "devDependencies": {
     "@types/ws": "^8.5.10",
