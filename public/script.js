@@ -1,6 +1,6 @@
 // src/client/script.ts
 var senderId = crypto.randomUUID();
-var ws = new WebSocket(`ws://${location.host}`);
+var ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`);
 var pc = new RTCPeerConnection({
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 });
