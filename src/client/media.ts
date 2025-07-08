@@ -1,4 +1,4 @@
-import { camSelect, micSelect, localVideo } from './ui';
+import { camSelect, micSelect, localPreview } from './ui';
 
 let previewStream: MediaStream;
 
@@ -40,7 +40,7 @@ export const previewSelectedDevices = async () => {
     video: { deviceId: videoId ? { exact: videoId } : undefined }
   });
 
-  localVideo.srcObject = previewStream;
+  localPreview.srcObject = previewStream;
 };
 
 export const stopPreview = () => {

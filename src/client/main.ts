@@ -1,8 +1,13 @@
 import {
   micSelect, camSelect, btnStart
 } from './ui';
-import { listDevices, previewSelectedDevices, stopPreview } from './media';
+import {
+  listDevices,
+  previewSelectedDevices,
+  stopPreview
+} from './media';
 import { initWebRTC } from './webrtc';
+import { showCall, showSetup } from './ui';
 
 btnStart.onclick = async () => {
   btnStart.disabled = true;
@@ -17,6 +22,17 @@ btnStart.onclick = async () => {
   });
 
   await initWebRTC(stream);
+  showCall();
+};
+
+micSelect.onchange = () => {
+  localStorage.setItem("preferredMic", micSelect.value);
+  previewSelectedDevices();
+};
+
+camSelect.onchange = () => {
+  localStorage.setItem("preferredCam", camSelect.value);
+  previewSelectedDevices();
 };
 
 navigator.mediaDevices.getUserMedia({ audio: true, video: true }).then((temp) => {

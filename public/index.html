@@ -42,6 +42,20 @@
       font-size: 1rem;
     }
 
+    #preview video,
+    #videos video {
+      width: 45%;
+      max-width: 500px;
+      border-radius: 12px;
+      background: #000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    #preview {
+      display: flex;
+      justify-content: center;
+    }
+
     #videos {
       display: flex;
       flex-direction: row;
@@ -49,14 +63,6 @@
       flex-wrap: wrap;
       gap: 20px;
       margin-bottom: 20px;
-    }
-
-    video {
-      width: 45%;
-      max-width: 500px;
-      border-radius: 12px;
-      background: #000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
     #controls {
@@ -98,29 +104,43 @@
     .status-error {
       color: #ef5350;
     }
+
+    .mirrored {
+      transform: scaleX(-1);
+    }
   </style>
 </head>
 <body>
-  <h1>🧊 My Video Chat</h1>
+  <h1>🧊 WebRTC Video Chat</h1>
 
-  <div id="deviceSelectors">
-    <label>🎙️ Microphone: <select id="micSelect"></select></label>
-    <label>📷 Camera: <select id="camSelect"></select></label>
-    <button id="btnStart">Start Call</button>
+  <!-- Pre-call Setup -->
+  <div id="setupSection">
+    <div id="deviceSelectors">
+      <label>🎙️ Microphone: <select id="micSelect"></select></label>
+      <label>📷 Camera: <select id="camSelect"></select></label>
+      <button id="btnStart">Start Call</button>
+    </div>
+
+    <div id="preview">
+      <video id="localPreview" class="mirrored" autoplay playsinline muted></video>
+    </div>
   </div>
 
-  <div id="videos">
-    <video id="localVideo" autoplay playsinline muted></video>
-    <video id="remoteVideo" autoplay playsinline></video>
+  <!-- In-call Interface -->
+  <div id="callSection" style="display: none;">
+    <div id="videos">
+      <video id="localVideo" class="mirrored" autoplay playsinline muted></video>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+
+    <div id="controls">
+      <button id="btnMute">🎙️ Mute</button>
+      <button id="btnCamera">📷 Hide Camera</button>
+      <button id="btnHangup">❌ End Call</button>
+    </div>
   </div>
 
-  <div id="controls">
-    <button id="btnMute">🎙️ Mute</button>
-    <button id="btnCamera">📷 Hide Camera</button>
-    <button id="btnHangup">❌ End Call</button>
-  </div>
-
-  <div id="status" class="status-waiting">🔌 Connecting...</div>
+  <p id="status" class="status-waiting">🔌 Connecting...</p>
 
   <script src="main.js"></script>
 </body>

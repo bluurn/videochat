@@ -1,7 +1,9 @@
 import {
-  localVideo, remoteVideo, btnMute, btnCamera, btnHangup
+  localVideo, remoteVideo,
+  btnMute, btnCamera, btnHangup
 } from './ui';
-import { updateStatus } from './ui';
+import { showSetup, updateStatus } from './ui';
+import { listDevices, previewSelectedDevices } from './media';
 
 let localStream: MediaStream;
 let remoteDescriptionSet = false;
@@ -36,11 +38,27 @@ export const initWebRTC = async (stream: MediaStream) => {
     btnCamera.textContent = camEnabled ? "📷 Hide Camera" : "📸 Show Camera";
   };
 
-  btnHangup.onclick = () => {
+  btnHangup.onclick = async () => {
     localStream.getTracks().forEach(t => t.stop());
     pc.close();
+
+    remoteVideo.srcObject = null;
+    localVideo.srcObject = null;
+
+    micEnabled = true;
+    camEnabled = true;
+    btnMute.textContent = "🎙️ Mute";
+    btnCamera.textContent = "📷 Hide Camera";
+
+    // Reset signaling state
+    remoteDescriptionSet = false;
+    hasSentOffer = false;
+
     updateStatus("🔴 Call ended", "status-error");
-    location.reload();
+    showSetup();
+
+    await listDevices();
+    await previewSelectedDevices();
   };
 };
 
